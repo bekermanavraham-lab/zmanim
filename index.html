@@ -184,6 +184,23 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .rbh.done .rbmark{background:none;border:1px solid var(--line);color:var(--muted)}
 .rbalert{background:var(--surface);border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:.92rem}
 .rbdone{text-align:center;font-weight:700;color:var(--gold);padding:10px}
+.rbask{background:var(--surface);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.rbaskday{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--sky)}
+.rbaskq{font-weight:700;font-size:1rem}
+.rbasksub{font-size:.85rem;color:var(--muted)}
+.rbaskrow{display:flex;gap:8px;flex-wrap:wrap}
+.rbaskb{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.rbaskb.ok{background:var(--gold);border-color:var(--gold);color:#fff}
+.rbpick{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.rbpickl{font-family:var(--display);font-weight:700}
+.rbseg{display:flex;gap:6px}
+.rbseg .rbaskb{flex:1;padding:7px 6px}
+.rbseg .rbaskb.on{background:var(--sky);border-color:var(--sky);color:var(--bg)}
+.rbsel .rbaskb{white-space:nowrap;padding:7px 12px}
+.rbsel{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:2px dashed var(--gold);border-radius:12px;padding:8px 12px;font-size:.88rem;font-weight:700}
+.rbmark.pick{background:var(--surface);border:1px solid var(--gold);color:var(--ink)}
+.rbmark.pick.on{background:var(--gold);color:#fff}
+.rbh.done .rbmark.pick.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .rbsticky{position:sticky;top:64px;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 12px;box-shadow:0 4px 12px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:5px;font-size:.86rem}
 .rbsticky .l1{display:flex;justify-content:space-between;gap:8px;font-weight:700}
 .rbsticky .l1 span:last-child{color:var(--muted);font-weight:600;white-space:nowrap}
@@ -2388,8 +2405,8 @@ const IDX=[["Borrowing and Deposit",0,"הלכות שאלה ופיקדון",false
 const BY={}; IDX.forEach(x=>BY[x[0]]=x);
 const LS="rambam.prog";
 const app=document.getElementById("rmbApp");
-let prog={d:{},start:"",updated:""};
-try{ const p=JSON.parse(localStorage.getItem(LS)); if(p&&p.d) prog={d:p.d,start:p.start||"",updated:p.updated||""}; }catch(e){}
+let prog={d:{},start:"",updated:"",asked:{}};
+try{ const p=JSON.parse(localStorage.getItem(LS)); if(p&&p.d) prog={d:p.d,start:p.start||"",updated:p.updated||"",asked:p.asked||{}}; }catch(e){}
 const $e=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
 function heb(n){ const o=["","א","ב","ג","ד","ה","ו","ז","ח","ט"],t=["","י","כ","ל","מ","נ","ס","ע","פ","צ"],h=["","ק","ר","ש","ת","תק","תר","תש","תת","תתק"];
   let r=h[Math.floor(n/100)]; const m=n%100; r+= m===15?"טו": m===16?"טז": t[Math.floor(m/10)]+o[m%10];
@@ -2417,14 +2434,60 @@ function units(date){
   return out;
 }
 const key=u=>u.n+"."+u.c;
-const doneTo=u=> (typeof prog.d[key(u)]==="number"? prog.d[key(u)] : -1);
-function dayStats(us){ let t=0,d=0; us.forEach(u=>{ t+=u.to-u.from; d+=Math.max(0,Math.min(doneTo(u)+1,u.to)-u.from); }); return {t,d}; }
+// progress per chapter: a set of finished halacha indexes, stored as "0-5,7,9-12" (old format: a number = done up to)
+function parseSet(v){ const s=new Set(); if(typeof v==="number"){ for(let i=0;i<=v;i++) s.add(i); } else if(typeof v==="string"&&v){ v.split(",").forEach(p=>{ const m=p.split("-"); const a=+m[0], b=m.length>1?+m[1]:a; for(let i=a;i<=b;i++) s.add(i); }); } return s; }
+function fmtSet(st){ const a=[...st].sort((x,y)=>x-y); const out=[]; for(let i=0;i<a.length;){ let j=i; while(j+1<a.length&&a[j+1]===a[j]+1) j++; out.push(a[i]===a[j]?String(a[i]):a[i]+"-"+a[j]); i=j+1; } return out.join(","); }
+const getSet=u=>parseSet(prog.d[key(u)]);
+function setSet(u,st){ if(st.size) prog.d[key(u)]=fmtSet(st); else delete prog.d[key(u)]; }
+function uDone(u){ const st=getSet(u); let d=0; for(let j=u.from;j<u.to;j++) if(st.has(j)) d++; return d; }
+function markAll(u){ const st=getSet(u); for(let j=u.from;j<u.to;j++) st.add(j); setSet(u,st); }
+function toggle(u,j){ const st=getSet(u); st.has(j)?st.delete(j):st.add(j); setSet(u,st); saveProg(); }
+function dayStats(us){ let t=0,d=0; us.forEach(u=>{ t+=u.to-u.from; d+=uDone(u); }); return {t,d}; }
 function saveProg(){ prog.updated=new Date().toISOString(); try{ localStorage.setItem(LS,JSON.stringify(prog)); }catch(e){} if(window.ZS&&ZS.on) ZS.put("rmb",prog); }
 function mark(u,j){
-  const cur=doneTo(u);
-  if(j<=cur) prog.d[key(u)]=j-1; else prog.d[key(u)]=j;   // tap a finished one again = undo from there
+  const st=getSet(u);
+  if(st.has(j)) st.delete(j); else { for(let i=u.from;i<=j;i++) st.add(i); }   // tap a finished one again = un-mark only it
+  setSet(u,st);
   if(!prog.start||ymd(day)<prog.start) prog.start=ymd(day);
   saveProg();
+}
+// days learned from a book (Shabbat etc.): ask about past days with nothing recorded
+let ask=null;      // {k:ymd, d:Date, step:1|2|3, pick:{}}
+let selMode=null;  // {k:ymd, ui:Set} — picking single halachot learned from a book
+function dayToAsk(){
+  if(!prog.start) return null; const t=today();
+  for(let i=21;i>=1;i--){ const d=addDays(t,-i), k=ymd(d); if(k<prog.start||prog.asked[k]) continue; const us=units(d); if(!us||!us.length) continue; if(dayStats(us).d===0) return d; }
+  return null;
+}
+function dayName(d){ const WD=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","שבת"]; let h=""; try{ h=new window.Hebcal.HDate(d).renderGematriya(true).split(" ").slice(0,-1).join(" "); }catch(e){} return (d.getDay()===6?"שבת":"יום "+WD[d.getDay()])+" · "+h; }
+function askCard(){
+  if(selMode) return null;
+  if(!ask){ const d=dayToAsk(); if(!d) return null; ask={k:ymd(d),d,step:1,pick:{}}; }
+  const us=units(ask.d)||[];
+  const c=$e("div","rbask");
+  const btn=(t,cls,fn)=>{ const b=$e("button","rbaskb"+(cls?" "+cls:""),t); b.type="button"; b.onclick=fn; return b; };
+  const row=()=>$e("div","rbaskrow");
+  const done=()=>{ prog.asked[ask.k]="yes"; saveProg(); ask=null; render(); };
+  c.appendChild($e("div","rbaskday","📖 "+dayName(ask.d)));
+  if(ask.step===1){
+    c.appendChild($e("div","rbaskq","לא רשום אצלי שלמדת את הרמב״ם של יום זה. למדת אותו (למשל מתוך ספר)?"));
+    c.appendChild($e("div","rbasksub",us.map(u=>u.label).join(" · ")));
+    const r=row(); r.appendChild(btn("כן, למדתי","ok",()=>{ ask.step=2; render(); })); r.appendChild(btn("לא","",()=>{ prog.asked[ask.k]="no"; saveProg(); ask=null; render(); })); c.appendChild(r);
+  } else if(ask.step===2){
+    c.appendChild($e("div","rbaskq", us.length===3?"את כל שלושת הפרקים?": us.length>1?`את כל ${us.length} הפרקים?`:"את כל הלימוד של היום?"));
+    const r=row(); r.appendChild(btn("כן, את כולם","ok",()=>{ us.forEach(markAll); done(); })); r.appendChild(btn("לא, רק חלק","",()=>{ ask.step=3; us.forEach((u,i)=>ask.pick[i]="none"); render(); })); c.appendChild(r);
+  } else {
+    c.appendChild($e("div","rbaskq","מה למדת מכל פרק?"));
+    us.forEach((u,i)=>{ const line=$e("div","rbpick"); line.appendChild($e("span","rbpickl",u.label)); const g=$e("div","rbseg");
+      [["all","כולו"],["part","חלק"],["none","לא"]].forEach(([v,t])=>{ const b=btn(t,ask.pick[i]===v?"on":"",()=>{ ask.pick[i]=v; render(); }); g.appendChild(b); });
+      line.appendChild(g); c.appendChild(line); });
+    const r=row(); r.appendChild(btn("אישור","ok",()=>{
+      const part=new Set(); us.forEach((u,i)=>{ if(ask.pick[i]==="all") markAll(u); if(ask.pick[i]==="part") part.add(i); });
+      prog.asked[ask.k]="yes"; saveProg();
+      if(part.size){ selMode={k:ask.k,ui:part}; day=ask.d; ask=null; render(); window.scrollTo({top:0}); } else { ask=null; render(); }
+    })); r.appendChild(btn("חזרה","",()=>{ ask.step=2; render(); })); c.appendChild(r);
+  }
+  return c;
 }
 function firstOpenDay(){ // earliest unfinished day between start and yesterday (max 60 days back)
   if(!prog.start) return null; const t=today();
@@ -2469,32 +2532,37 @@ async function render(scroll){
   const next=$e("button","navb","יום הבא ←"); next.type="button"; next.onclick=()=>{ day=addDays(day,1); render(true); window.scrollTo({top:0}); };
   nav.appendChild(prev); nav.appendChild(mid); nav.appendChild(next);
   const top=$e("div","rbtop"); top.appendChild(nav); app.appendChild(top);
-  const od=firstOpenDay();
+  const inSel = selMode && selMode.k===ymd(day);
+  if(inSel){ const b=$e("div","rbsel"); b.appendChild($e("span",null,"סמן את ההלכות שלמדת מתוך הספר בפרקים המסומנים")); const x=$e("button","rbaskb ok","סיימתי לסמן"); x.type="button"; x.onclick=()=>{ selMode=null; day=today(); render(true); window.scrollTo({top:0}); }; b.appendChild(x); top.appendChild(b); }
+  const ac=askCard(); if(ac){ app.appendChild(ac); wantScroll=false; }
+  const od=ac||inSel?null:firstOpenDay();
   if(od && ymd(od)!==ymd(day)){ const a=$e("div","rbalert"); a.appendChild($e("span",null,`נשאר להשלים: ${fmtDay(od).g}`)); const b=$e("button","todayb","לעבור"); b.type="button"; b.onclick=()=>{ day=od; render(true); window.scrollTo({top:0}); }; a.appendChild(b); app.appendChild(a); }
   let target=null, foundNext=false;
   const flatDay=us.some(u=>IDX[u.n][3]);
   const W=flatDay?"פריט":"הלכה";
   // sticky progress bar: which chapter of today's three, which halacha of how many
   const sb=$e("div","rbsticky"); const sT=$e("div","l0"); sb.appendChild(sT); const l1=$e("div","l1"); const sA=$e("span"), sB=$e("span"); l1.appendChild(sA); l1.appendChild(sB); sb.appendChild(l1);
-  const segs=$e("div","segs"); const segFill=us.map(u=>{ const i=$e("i"), b=$e("b"); const n=u.to-u.from, d=Math.max(0,Math.min(doneTo(u)+1,u.to)-u.from); b.style.width=(n?Math.round(d/n*100):0)+"%"; i.appendChild(b); segs.appendChild(i); return b; }); sb.appendChild(segs);
+  const segs=$e("div","segs"); const segFill=us.map(u=>{ const i=$e("i"), b=$e("b"); const n=u.to-u.from, d=uDone(u); b.style.width=(n?Math.round(d/n*100):0)+"%"; i.appendChild(b); segs.appendChild(i); return b; }); sb.appendChild(segs);
   if(us.length) top.appendChild(sb);
   const cards=[];
   us.forEach((u,ui)=>{
     const file=F[u.n];
-    const n=u.to-u.from, d=Math.max(0,Math.min(doneTo(u)+1,u.to)-u.from);
-    app.appendChild($e("h2","rbunit",u.label));
+    const n=u.to-u.from, d=uDone(u);
+    const pick = inSel && selMode.ui.has(ui);
+    app.appendChild($e("h2","rbunit",u.label+(pick?" ✎":"")));
     app.appendChild($e("div","rbunitmeta",`${us.length>1?`פרק ${ui+1} מתוך ${us.length} של היום · `:""}${n} ${flatDay?"פריטים":"הלכות"} · סיימת ${d}`));
     if(!file){ app.appendChild($e("p","note","לא הצלחתי לטעון את הטקסט. רעננו את הדף.")); return; }
-    const chap=file.ch[u.c]||[]; const dt=doneTo(u);
+    const chap=file.ch[u.c]||[]; const dset=getSet(u);
     for(let j=u.from;j<u.to&&j<chap.length;j++){
-      const done=j<=dt, isNext=!done&&!foundNext;
+      const done=dset.has(j), isNext=!done&&!foundNext&&!inSel;
       const card=$e("article","rbh"+(done?" done":"")+(isNext?" next":""));
       card.dataset.ui=ui; card.dataset.k=j-u.from+1; card.dataset.n=n; cards.push(card);
       if(isNext){ foundNext=true; card.appendChild($e("div","gmhere","כאן ממשיכים")); target=card; }
       card.appendChild($e("div","rbhl",`${W} ${j-u.from+1} מתוך ${n}`+(us.length>1?` · פרק ${ui+1}/${us.length}`:"")));
       const tx=$e("div","rbtxt"); tx.innerHTML=`<span class="num">${heb(j+1)}</span>`+chap[j]; card.appendChild(tx);
-      const row=$e("div","rbrow"); const mb=$e("button","rbmark",done?"✓ נלמד":"סיימתי"); mb.type="button";
-      mb.onclick=()=>{ mark(u,j); render(!done); };
+      const row=$e("div","rbrow");
+      const mb= pick? $e("button","rbmark pick"+(done?" on":""),done?"☑ למדתי":"☐ למדתי") : $e("button","rbmark",done?"✓ נלמד":"סיימתי"); mb.type="button";
+      mb.onclick= pick? ()=>{ toggle(u,j); render(false); } : ()=>{ mark(u,j); render(!done); };
       row.appendChild(mb); card.appendChild(row); app.appendChild(card);
     }
   });
@@ -2525,7 +2593,7 @@ window.rmbOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true)
 // sync between devices (standalone site)
 if(window.ZS&&ZS.on) ZS.puller("rmb",
   ()=> prog.updated? prog : null,
-  d=>{ prog={d:d.d||{},start:d.start||"",updated:d.updated}; try{ localStorage.setItem(LS,JSON.stringify(prog)); }catch(e){} if(!document.getElementById("rmb").hidden) render(); },
+  d=>{ prog={d:d.d||{},start:d.start||"",updated:d.updated,asked:d.asked||{}}; try{ localStorage.setItem(LS,JSON.stringify(prog)); }catch(e){} if(!document.getElementById("rmb").hidden) render(); },
   d=> d && typeof d.d==="object");
 // Claude version: sync through the artifact's own storage
 (async()=>{ try{
@@ -2533,8 +2601,8 @@ if(window.ZS&&ZS.on) ZS.puller("rmb",
   const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]); if(!db||!user) return;
   const id=await user.id(); if(!id) return; const ref=db.collection("data/users/"+id).doc("rambam");
   const snap=await ref.get(); let d=null; if(snap){ d=(typeof snap.data==="function")?snap.data():(snap.data&&typeof snap.data==="object"?snap.data:snap); }
-  if(d&&d.d&&(d.updated||"")>(prog.updated||"")){ prog={d:d.d,start:d.start||"",updated:d.updated}; try{ localStorage.setItem(LS,JSON.stringify(prog)); }catch(e){} render(); }
-  const orig=saveProg; saveProg=function(){ orig(); try{ ref.set({d:prog.d,start:prog.start,updated:prog.updated}); }catch(e){} };
+  if(d&&d.d&&(d.updated||"")>(prog.updated||"")){ prog={d:d.d,start:d.start||"",updated:d.updated,asked:d.asked||{}}; try{ localStorage.setItem(LS,JSON.stringify(prog)); }catch(e){} render(); }
+  const orig=saveProg; saveProg=function(){ orig(); try{ ref.set({d:prog.d,start:prog.start,updated:prog.updated,asked:prog.asked}); }catch(e){} };
 }catch(e){} })();
 })();
 </script>
