@@ -157,6 +157,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--sky)}
 .apptabs button[aria-selected="true"]{background:var(--sky);color:var(--bg)}
 .copylink{display:block;margin:-8px auto 12px;border:0;background:none;color:var(--muted);font-size:.8rem;padding:4px 10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copylink.ok{color:var(--sky);text-decoration:none}
+.offline{text-align:center;font-size:.78rem;color:var(--muted);margin:-8px auto 10px}
+.offline.ok{color:var(--ok,#2e7d32)}
 #chs[hidden],#zm[hidden],#gm[hidden]{display:none}
 /* gemara */
 #gm{max-width:640px;margin:0 auto}
@@ -335,6 +337,7 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 
 <nav class="apptabs" dir="rtl" role="tablist"><button type="button" role="tab" id="tabZm" aria-selected="true">זמנים</button><button type="button" role="tab" id="tabChs" aria-selected="false">חסידות</button><button type="button" role="tab" id="tabGm" aria-selected="false">גמרא</button><button type="button" role="tab" id="tabRmb" aria-selected="false">רמב״ם</button><button type="button" role="tab" id="tabCt" aria-selected="false">חת״ת</button></nav>
 <button type="button" class="copylink" id="copyLink" dir="rtl">🔗 העתקת קישור לפתיחה במחשב</button>
+<div class="offline" id="offState" dir="rtl" hidden></div>
 <div class="wrap" dir="rtl" id="zm">
   <header>
     <div class="place">
@@ -2758,6 +2761,28 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
 })();
 </script>
 
+<script>
+// offline mode (standalone site only): save the app and all learning texts on the device
+(function(){
+  if(!/github\.io$/.test(location.hostname) || !("serviceWorker" in navigator) || !window.caches) return;
+  const N=95;
+  const el=document.getElementById("offState");
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  async function check(){
+    try{ const keys=await caches.keys(); let have=0;
+      for(const k of keys){ const c=await caches.open(k); const reqs=await c.keys(); have=Math.max(have, reqs.filter(r=>/(gemara-zevachim|tanya|chumash-|rmb-)/.test(r.url)).length); }
+      el.hidden=false;
+      if(have>=N){ el.textContent="✓ שמור בטלפון – עובד גם בלי אינטרנט"; el.classList.add("ok"); return; }
+      el.classList.remove("ok");
+      el.textContent= navigator.onLine? `מוריד לשימוש בלי אינטרנט… ${Math.round(have/N*100)}%` : `בלי אינטרנט – נשמרו ${Math.round(have/N*100)}% מהטקסטים`;
+      if(navigator.onLine && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage("fill");
+      setTimeout(check,4000);
+    }catch(e){}
+  }
+  navigator.serviceWorker.ready.then(()=>setTimeout(check,1500));
+  window.addEventListener("online",check); window.addEventListener("offline",check);
+})();
+</script>
 </body></html>
 </body>
 </html>
