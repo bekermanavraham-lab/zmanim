@@ -163,6 +163,11 @@ details summary{cursor:pointer;font-weight:600;color:var(--sky)}
 /* gemara */
 #gm{max-width:640px;margin:0 auto}
 #ct{max-width:640px;margin:0 auto}
+.fsctl{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fsctl button{border:0;background:none;font:inherit;font-weight:700;color:var(--ink);width:40px;height:36px;border-radius:999px;cursor:pointer;font-family:var(--display)}
+.fsctl button:active{background:var(--line)}
+.fsctl .big{font-size:1.2rem}.fsctl .small{font-size:.9rem}
+
 .ctapp{display:flex;flex-direction:column;gap:12px}
 .ctsub{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
 .ctsub button{flex:1;border:0;background:none;border-radius:9px;padding:8px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -171,12 +176,12 @@ details summary{cursor:pointer;font-weight:600;color:var(--sky)}
 .ctwhere{font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--sky);text-align:center}
 .ctch{font-family:var(--display);font-size:1.25rem;color:var(--sky);margin:10px 0 0}
 .ctv{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:150px}
-.ctvt{font-family:var(--display);font-size:1.25rem;line-height:2}
+.ctvt{font-family:var(--display);font-size:calc(1.25rem*var(--fs,1));line-height:2}
 .ctvt .num{font-weight:700;color:var(--gold);font-size:.85em;margin-inline-end:6px}
-.ctr{background:var(--bg);border-radius:10px;padding:8px 12px;font-family:var(--display);font-size:1.02rem;line-height:1.85}
+.ctr{background:var(--bg);border-radius:10px;padding:8px 12px;font-family:var(--display);font-size:calc(1.02rem*var(--fs,1));line-height:1.85}
 .ctr p{margin:0 0 6px}.ctr p:last-child{margin:0}
 .ctr .lbl{font-size:.75rem;font-weight:700;color:var(--gold);font-family:inherit;display:block;margin-bottom:2px}
-.cttx{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-family:var(--display);font-size:1.15rem;line-height:1.95}
+.cttx{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-family:var(--display);font-size:calc(1.15rem*var(--fs,1));line-height:1.95}
 .ctlink{display:block;text-align:center;background:var(--surface);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;font-weight:700;color:var(--ink);text-decoration:none}
 .ctlink small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
 .ctrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -200,7 +205,7 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .rbh{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:130px}
 .rbh.done{opacity:.68}
 .rbh.next{border-color:var(--gold);box-shadow:inset -4px 0 0 var(--gold)}
-.rbtxt{font-family:var(--display);font-size:1.14rem;line-height:1.9}
+.rbtxt{font-family:var(--display);font-size:calc(1.14rem*var(--fs,1));line-height:1.9}
 .rbtxt .num{font-weight:700;color:var(--gold);margin-inline-end:6px}
 .rbtxt small{color:var(--muted);font-size:.8em}
 .rbrow{display:flex;justify-content:flex-end}
@@ -268,7 +273,7 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .gmseg.done{opacity:.72}
 .gmseg.next{border-color:var(--gold);box-shadow:inset -4px 0 0 var(--gold)}
 .gmhere{font-size:.78rem;font-weight:700;color:var(--gold);letter-spacing:.03em}
-.gmexp{font-family:var(--display);font-size:1.12rem;line-height:1.85}
+.gmexp{font-family:var(--display);font-size:calc(1.12rem*var(--fs,1));line-height:1.85}
 .gmexp b{color:var(--ink);font-weight:700}
 .gmexp big{display:inline-block;font-size:.8rem;font-family:var(--body);font-weight:700;color:var(--gold);margin-left:6px}
 .gmtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -278,8 +283,8 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .gmseg.done .gmmark{background:none;color:var(--muted)}
 .gmpane{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:.98rem;line-height:1.75}
 .gmpane p{margin:0}
-.gmpane.aram{font-family:var(--display);font-size:1.12rem}
-.gmpane.rashi,.gmpane.tos{font-size:.95rem}
+.gmpane.aram{font-family:var(--display);font-size:calc(1.12rem*var(--fs,1))}
+.gmpane.rashi,.gmpane.tos{font-size:calc(.95rem*var(--fs,1))}
 .gmend{display:flex;justify-content:center;padding:6px 0}
 .gmbtn{border:0;background:var(--sky);color:var(--bg);border-radius:12px;padding:11px 18px;font-weight:700}
 .gmbtn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
@@ -2679,8 +2684,8 @@ async function render(scrollTop){
   if(my!==tok) return;
   app.innerHTML="";
   const hd=$e("header","gmhead"); hd.appendChild($e("div","gmeyebrow","חת״ת · חומש ותניא יומי")); app.appendChild(hd);
-  const sb=$e("div","ctsub"); [["ch","חומש עם רש״י"],["tn","תניא"]].forEach(([v,t])=>{ const b=$e("button",v===sub?"on":"",t); b.type="button"; b.onclick=()=>{ sub=v; try{ localStorage.setItem("ct.sub",v); }catch(e){} render(true); }; sb.appendChild(b); }); app.appendChild(sb);
-  const top=$e("div","cttop");
+  const sb=$e("div","ctsub"); [["ch","חומש עם רש״י"],["tn","תניא"]].forEach(([v,t])=>{ const b=$e("button",v===sub?"on":"",t); b.type="button"; b.onclick=()=>{ sub=v; try{ localStorage.setItem("ct.sub",v); }catch(e){} render(true); }; sb.appendChild(b); });
+  const top=$e("div","cttop"); top.appendChild(sb);
   const nav=$e("div","rbnav");
   const prev=$e("button","navb","→ יום קודם"); prev.type="button"; prev.onclick=()=>{ day=addDays(day,-1); render(true); };
   const mid=$e("div","mid"); mid.appendChild($e("b","rbday",dayLabel(day)));
@@ -2781,6 +2786,22 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
   }
   navigator.serviceWorker.ready.then(()=>setTimeout(check,1500));
   window.addEventListener("online",check); window.addEventListener("offline",check);
+})();
+</script>
+<div class="fsctl" id="fsCtl" hidden dir="rtl"><button type="button" class="big" id="fsUp" aria-label="הגדלת האותיות">א+</button><button type="button" class="small" id="fsDown" aria-label="הקטנת האותיות">א−</button></div>
+<script>
+(function(){
+  const steps=[0.85,0.92,1,1.1,1.2,1.32,1.45,1.6];
+  let i=2; try{ const v=parseFloat(localStorage.getItem("zm.fs")); const j=steps.indexOf(v); if(j>=0) i=j; }catch(e){}
+  const apply=()=>{ document.documentElement.style.setProperty("--fs",steps[i]); try{ localStorage.setItem("zm.fs",String(steps[i])); }catch(e){} };
+  apply();
+  document.getElementById("fsUp").onclick=()=>{ if(i<steps.length-1){ i++; apply(); } };
+  document.getElementById("fsDown").onclick=()=>{ if(i>0){ i--; apply(); } };
+  // show the control only on the learning tabs
+  const ctl=document.getElementById("fsCtl");
+  const upd=()=>{ const h=!["gm","rmb","ct"].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden; }); if(ctl.hidden!==h) ctl.hidden=h; };
+  const mo=new MutationObserver(()=>upd()); ["zm","chs","gm","rmb","ct"].forEach(id=>{ const e=document.getElementById(id); if(e) mo.observe(e,{attributes:true,attributeFilter:["hidden"]}); });
+  upd();
 })();
 </script>
 </body></html>
