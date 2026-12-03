@@ -177,7 +177,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--sky)}
 .ctch{font-family:var(--display);font-size:1.25rem;color:var(--sky);margin:10px 0 0}
 .ctv{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:150px}
 .ctvt{font-family:var(--display);font-size:calc(1.25rem*var(--fs,1));line-height:2}
-.ctvt .num{font-weight:700;color:var(--gold);font-size:.85em;margin-inline-end:6px}
+.ctvt .num{font-weight:700;color:var(--gold);font-size:.85em;direction:rtl;display:inline-block;margin-left:.55em}
 .ctr{background:var(--bg);border-radius:10px;padding:8px 12px;font-family:var(--display);font-size:calc(1.02rem*var(--fs,1));line-height:1.85}
 .ctr p{margin:0 0 6px}.ctr p:last-child{margin:0}
 .ctr .lbl{font-size:.75rem;font-weight:700;color:var(--gold);font-family:inherit;display:block;margin-bottom:2px}
@@ -206,7 +206,7 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .rbh.done{opacity:.68}
 .rbh.next{border-color:var(--gold);box-shadow:inset -4px 0 0 var(--gold)}
 .rbtxt{font-family:var(--display);font-size:calc(1.14rem*var(--fs,1));line-height:1.9}
-.rbtxt .num{font-weight:700;color:var(--gold);margin-inline-end:6px}
+.rbtxt .num{font-weight:700;color:var(--gold);direction:rtl;display:inline-block;margin-left:.55em}
 .rbtxt small{color:var(--muted);font-size:.8em}
 .rbrow{display:flex;justify-content:flex-end}
 .rbmark{border:0;background:var(--goldsoft,#f3e7cf);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 14px;font-size:.88rem}
@@ -2589,7 +2589,7 @@ async function render(scroll){
       card.dataset.ui=ui; card.dataset.k=j-u.from+1; card.dataset.n=n; cards.push(card);
       if(isNext){ foundNext=true; card.appendChild($e("div","gmhere","כאן ממשיכים")); target=card; }
       card.appendChild($e("div","rbhl",`${W} ${j-u.from+1} מתוך ${n}`+(us.length>1?` · פרק ${ui+1}/${us.length}`:"")));
-      const tx=$e("div","rbtxt"); tx.innerHTML=`<span class="num">${heb(j+1)}</span>`+chap[j]; card.appendChild(tx);
+      const tx=$e("div","rbtxt"); tx.innerHTML=`<span class="num">${heb(j+1)}</span> `+chap[j]; card.appendChild(tx);
       const row=$e("div","rbrow");
       const mb= pick? $e("button","rbmark pick"+(done?" on":""),done?"☑ למדתי":"☐ למדתי") : $e("button","rbmark",done?"✓ נלמד":"סיימתי"); mb.type="button";
       mb.onclick= pick? ()=>{ toggle(u,j); render(false); } : ()=>{ mark(u,j); render(!done); };
@@ -2705,7 +2705,7 @@ async function render(scrollTop){
         const v0=c===bc?bv:1, v1=c===ec?ev:chap.length;
         for(let v=v0;v<=v1&&v<=chap.length;v++){
           const [txt,rs]=chap[v-1]; const card=$e("article","ctv");
-          const t=$e("div","ctvt"); t.innerHTML=`<span class="num">${heb(v)}</span>`+txt; card.appendChild(t);
+          const t=$e("div","ctvt"); t.innerHTML=`<span class="num">${heb(v)}</span> `+txt; card.appendChild(t);
           if(showRashi&&rs&&rs.length){ const rb=$e("div","ctr"); rb.innerHTML='<span class="lbl">רש״י</span>'+rs.map(x=>"<p>"+x+"</p>").join(""); card.appendChild(rb); }
           app.appendChild(card);
         }
