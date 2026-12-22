@@ -26,7 +26,7 @@ self.addEventListener("fetch",e=>{
     // the page: try the network first (to get updates), fall back to the saved copy when offline
     e.respondWith((async()=>{ const c=await caches.open(VER);
       try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),4000);
-        const r=await fetch(req,{signal:ctl.signal}); clearTimeout(t); if(r.ok) c.put("index.html",r.clone()); return r; }
+        const r=await fetch(req.url,{signal:ctl.signal,cache:"no-cache"}); clearTimeout(t); if(r.ok) c.put("index.html",r.clone()); return r; }
       catch(err){ return (await c.match("index.html"))||(await c.match("./"))||Response.error(); } })());
     return;
   }
