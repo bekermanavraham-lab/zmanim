@@ -1860,14 +1860,18 @@ $("datePick").onchange=e=>{const v=e.target.value.split("-").map(Number);if(v.le
 
 const dlg=$("dlg");
 function drawCities(q){
-  const norm=s=>(s||"").toLowerCase().replace(/[וי"'׳״\-\s()]/g,"").replace(/ё/g,"е");
-  const raw=(q||"").trim().toLowerCase().replace(/ё/g,"е"); q=norm(q);
+  const clean=s=>(s||"").replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"");
+  const norm=s=>clean(s).toLowerCase().replace(/[וי"'׳״\-\s()]/g,"").replace(/ё/g,"е");
+  const raw=clean(q).trim().toLowerCase().replace(/ё/g,"е"); q=norm(q);
   const box=$("cities"); box.innerHTML="";
   // closest matches first: exact name, then names that start with the text, then contain it, then looser matches
   const rank=c=>{ if(!raw) return 0; const n=c.name.toLowerCase(), base=n.replace(/\s*\(.*\)\s*$/,""), a=(c.alt||"").toLowerCase();
     if(base===raw||a.split(" ").includes(raw)) return 0; if(n.startsWith(raw)||a.startsWith(raw)) return 1; if(n.includes(raw)||a.includes(raw)) return 2;
     const nn=norm(c.name), na=norm(c.alt); if(nn===q) return 3; if(nn.startsWith(q)||na.startsWith(q)) return 4; return 5; };
-  CITIES.filter(c=>!q||norm(c.name).includes(q)||norm(c.alt).includes(q)).map((c,i)=>[rank(c),i,c]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]).forEach(c=>{
+  let found=CITIES.filter(c=>!q||norm(c.name).includes(q)||norm(c.alt).includes(q)).map((c,i)=>[rank(c),i,c]);
+  // when there are real matches (the typed text itself), hide the loose look-alikes
+  if(found.some(x=>x[0]<=2)) found=found.filter(x=>x[0]<=2);
+  found.sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]).forEach(c=>{
     const b=document.createElement("button"); b.type="button";
     b.innerHTML="<span></span><small></small>";
     b.firstChild.textContent=c.name; b.lastChild.textContent=c.alt.split(" ")[0];
