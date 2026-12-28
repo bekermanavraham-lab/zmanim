@@ -329,6 +329,23 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #chs .done{flex:1;background:var(--ok);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 #chs .prev{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer}
 #chs .prev:disabled{opacity:.4}
+#chs .modes{display:flex;gap:6px;margin:10px 0 0}
+#chs .modes button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:14px;cursor:pointer}
+#chs .modes button.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink);font-weight:700}
+#chs .mmtxt{font-family:var(--display);font-size:calc(1.15rem*var(--fs,1));line-height:1.95;text-align:justify}
+#chs .mmtxt p{margin:0 0 12px}
+#chs .mmtxt .sec{font-weight:700;color:var(--sky)}
+#chs .mmtxt .w1{font-weight:700}
+#chs sup.fn{color:var(--gold);font-family:var(--body);font-size:.62em;font-weight:700;cursor:pointer;padding:0 2px}
+#chs sup.fn.on{background:var(--gold-soft);border-radius:4px}
+#chs .fnbox{display:block;font-family:var(--body);font-size:calc(.9rem*var(--fs,1));line-height:1.6;background:var(--gold-soft);border-right:3px solid var(--gold);border-radius:8px;padding:6px 10px;margin:4px 0 8px;text-align:right;font-weight:400;color:var(--ink)}
+#chs .tel{font-family:var(--display);font-size:calc(1rem*var(--fs,1));line-height:1.7;text-align:center}
+#chs .tel p{margin:0}
+#chs details.fns summary{cursor:pointer;color:var(--gold);font-weight:700}
+#chs details.fns ol{list-style:none;padding:0;font-size:calc(.88rem*var(--fs,1));line-height:1.55}
+#chs details.fns li{margin:5px 0}
+#chs details.fns li b{color:var(--gold);margin-left:4px}
+#chs .sheet.open{z-index:80}
 #chs .sheet{position:fixed;inset:0;background:rgb(5 10 20 / .5);display:none;z-index:20}
 #chs .sheet.open{display:block}
 #chs .sheet .panel{position:absolute;bottom:0;left:0;right:0;max-height:80%;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:18px}
@@ -460,6 +477,7 @@ window.ZS=(function(){
       <div class="brand">לימוד חסידות יומי · עבודת ה' בהתבוננות</div>
       <button class="menu-btn" id="c_menuBtn">☰ כל היחידות</button>
     </div>
+    <div class="modes" id="c_modes"><button type="button" data-m="mm">📜 באתי לגני</button><button type="button" data-m="hit">🕯 התבוננות יומית</button></div>
     <div id="c_head"></div>
   </header>
   <div class="stickbar c_stick" id="c_stick"><button type="button" class="navb" id="c_sPrev">→ הקודמת</button><span id="c_sMid"></span><button type="button" class="navb" id="c_sNext">הבאה ←</button></div>
@@ -2172,15 +2190,22 @@ let tab = "short";
 let ref = null, writing = false, pending = false;
 
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem("chassidus_progress")||"null"); if(s && typeof s.current==="number") state = {current:s.current, done:Array.isArray(s.done)?Array.from(s.done):[], updated:s.updated||""}; }catch(e){}
+  try{ const s = JSON.parse(localStorage.getItem("chassidus_progress")||"null"); if(s && typeof s.current==="number") state = {current:s.current, done:Array.isArray(s.done)?Array.from(s.done):[], updated:s.updated||"", mm:fixMM(s.mm)}; }catch(e){}
+  if(!state.mm) state.mm=fixMM(null);
 }
+// --- temporary maamar learning (now: באתי לגני ה'תשפ"ז, for Yud Shvat). To switch maamar: replace maamar.json (new "id" restarts the progress).
+const MM_FILE="maamar.json";
+let MM=null, mmLoading=null, mode="mm", mmView=0;
+try{ const m=localStorage.getItem("chs.mode"); if(m==="hit"||m==="mm") mode=m; }catch(e){}
+function fixMM(m){ return (m && typeof m.cur==="number") ? {id:m.id||"", cur:m.cur, done:Array.isArray(m.done)?m.done.map(Number):[]} : {id:"", cur:0, done:[]}; }
+function mmPayload(){ return {id:state.mm.id, cur:state.mm.cur, done:Array.from(state.mm.done)}; }
 function saveLocal(){ try{ localStorage.setItem("chassidus_progress", JSON.stringify(state)); }catch(e){} }
 async function saveRemote(){
   if(!ref) return;
   if(writing){ pending = true; return; }
   writing = true;
   try{
-    const w = ref.set({current:state.current, done:Array.from(state.done), updated:new Date().toISOString()});
+    const w = ref.set({current:state.current, done:Array.from(state.done), updated:new Date().toISOString(), mm:mmPayload()});
     await Promise.race([w, new Promise(r=>setTimeout(r,8000))]);
     setSync("ההתקדמות נשמרה ✓");
   }
@@ -2188,11 +2213,17 @@ async function saveRemote(){
   finally{ writing = false; }
   if(pending){ pending = false; saveRemote(); }
 }
-function save(){ state.updated=new Date().toISOString(); saveLocal(); saveRemote(); if(window.ZS&&ZS.on) ZS.put("chs",{current:state.current,done:Array.from(state.done),updated:state.updated}); }
+function save(){ state.updated=new Date().toISOString(); saveLocal(); saveRemote(); if(window.ZS&&ZS.on) ZS.put("chs",{current:state.current,done:Array.from(state.done),updated:state.updated,mm:mmPayload()}); }
 function setSync(t){ document.getElementById("c_sync").textContent = t; }
 
 function esc(s){ return s; }
 function render(){
+  document.querySelectorAll("#c_modes button").forEach(b=>b.classList.toggle("on", b.dataset.m===mode));
+  document.querySelector("#chs .brand").textContent = mode==="mm" ? "לימוד מאמר · לקראת יו״ד שבט" : "לימוד חסידות יומי · עבודת ה' בהתבוננות";
+  document.querySelector("#c_sheet h2").textContent = mode==="mm" ? "כל הסעיפים" : "כל היחידות";
+  document.getElementById("c_menuBtn").textContent = mode==="mm" ? "☰ כל הסעיפים" : "☰ כל היחידות";
+  if(mode==="mm") return renderMM();
+  document.getElementById("c_doneBtn").textContent="✔ סיימתי";
   const head = document.getElementById("c_head");
   const main = document.getElementById("c_main");
   const tabs = document.getElementById("c_tabs");
@@ -2247,7 +2278,71 @@ function render(){
   renderList();
   if(!document.getElementById("chs").hidden) window.scrollTo({top:0});
 }
+function mmLoad(){
+  if(!mmLoading) mmLoading=fetch(MM_FILE).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    if(!d){ mmLoading=null; return null; }
+    MM=d;
+    if(state.mm.id!==d.id){ const fresh=!state.mm.id; state.mm={id:d.id,cur:0,done:[]}; if(fresh) saveLocal(); else save(); }
+    mmView=Math.min(state.mm.cur, d.units.length-1);
+    return d; });
+  return mmLoading;
+}
+function mmFns(s){ return s.replace(/⟦([^⟧]+)⟧/g,(m,k)=>`<sup class="fn" data-k="${k}">${k==="●"?"●":k}</sup>`); }
+function renderMM(){
+  const head=document.getElementById("c_head"), main=document.getElementById("c_main");
+  document.getElementById("c_tabs").style.display="none";
+  const doneBtn=document.getElementById("c_doneBtn");
+  if(!MM){ head.innerHTML=""; main.innerHTML=`<p class="note">טוען את המאמר…</p>`; doneBtn.style.display="none";
+    mmLoad().then(d=>{ if(d) render(); else main.innerHTML=`<p class="note">לא הצלחתי לטעון את המאמר. בדוק חיבור לאינטרנט ונסה שוב.</p>`; });
+    return; }
+  const U=MM.units, N2=U.length, mm=state.mm;
+  const allDone = mm.done.length>=N2;
+  const i=Math.max(0,Math.min(mmView,N2-1)), u=U[i];
+  const pct=Math.round(mm.done.length/N2*100);
+  head.innerHTML=`<h1>${u.t}</h1><div class="src">${MM.title} · ${u.s}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div><div class="count">${allDone?"סיימת את כל המאמר! 🎉 · ":""}הושלמו ${mm.done.length} מתוך ${N2} סעיפים</div>`;
+  let h="";
+  if(u.tel&&u.tel.length) h+=`<div class="card tel"><h2>מברק כ״ק אדמו״ר</h2>${u.tel.map(p=>`<p>${p.replace("/ / מקום החתימה","[מקום החתימה]")}</p>`).join("")}</div>`;
+  h+=`<div class="card"><div class="mmtxt">`;
+  if(u.h&&u.h.length) h+=u.h.map(p=>`<p class="note" style="text-align:center">${mmFns(p)}</p>`).join("");
+  h+=u.p.map((p,j)=>{ let t=mmFns(p);
+    t=t.replace(/^(\[?[א-ת]{1,2}\)|\[)?\s*/,m=>m?`<span class="sec">${m}</span>`:"");
+    return `<p data-j="${j}">${t}</p>`; }).join("");
+  h+=`</div></div>`;
+  const ks=Object.keys(u.n||{});
+  if(ks.length) h+=`<div class="card"><details class="fns"><summary>הערות ומראי מקומות (${ks.length})</summary><ol>${ks.map(k=>`<li><b>${k==="●"?"●":k+")"}</b>${mmFns(u.n[k])}</li>`).join("")}</ol></details><p class="note">אפשר גם ללחוץ על מספר ההערה בתוך הטקסט.</p></div>`;
+  main.innerHTML=h;
+  doneBtn.style.display="";
+  doneBtn.textContent = mm.done.includes(i) ? "✔ נלמד · לסעיף הבא" : "✔ סיימתי";
+  document.getElementById("c_prevBtn").disabled = i===0;
+  { const sp=document.getElementById("c_sPrev"), sn=document.getElementById("c_sNext"), sm=document.getElementById("c_sMid");
+    sp.disabled=i===0; sn.disabled=i>=N2-1;
+    sm.textContent=`סעיף ${i+1} מתוך ${N2}`+(mm.done.includes(i)?" ✓":""); }
+  renderList();
+  if(!document.getElementById("chs").hidden) window.scrollTo({top:0});
+}
+document.getElementById("c_main").addEventListener("click",e=>{
+  const s=e.target.closest("sup.fn"); if(!s||mode!=="mm"||!MM) return;
+  const u=MM.units[mmView], k=s.dataset.k, txt=u&&u.n&&u.n[k];
+  const nx=s.nextElementSibling;
+  if(nx&&nx.classList.contains("fnbox")){ nx.remove(); s.classList.remove("on"); return; }
+  const b=document.createElement("span"); b.className="fnbox"; b.dataset.k=k;
+  b.innerHTML=`<b>${k==="●"?"●":k+")"}</b> `+(txt?txt.replace(/⟦([^⟧]+)⟧/g,"<sup>$1</sup>"):"(אין הערה)");
+  s.after(b); s.classList.add("on");
+});
+function mmGo(i){ mmView=i; state.mm.cur=i; save(); render(); }
 function renderList(){
+  if(mode==="mm"){
+    if(!MM){ document.getElementById("c_list").innerHTML=""; return; }
+    let last="";
+    document.getElementById("c_list").innerHTML = MM.units.map((u,i)=>{
+      const grp=u.t.split(" · ")[0]; const gh = grp!==last ? `<div class="note" style="margin:12px 0 4px;font-weight:700">${grp}</div>` : ""; last=grp;
+      const cls = state.mm.done.includes(i) ? "fin" : (i===mmView ? "cur" : "");
+      return gh+`<button class="unit-row ${cls}" data-i="${i}"><span class="n">${state.mm.done.includes(i)?"✓":i+1}</span><span><b>${u.t.split(" · ")[1]||u.t}</b><br><span class="note">${(u.p[0]||"").replace(/⟦[^⟧]*⟧/g,"").slice(0,60)}…</span></span></button>`;
+    }).join("");
+    document.querySelectorAll("#chs .unit-row").forEach(b=>b.onclick=()=>{ closeSheet(); mmGo(+b.dataset.i); });
+    return;
+  }
   document.getElementById("c_list").innerHTML = UNITS.map((u,i)=>{
     const cls = state.done.includes(i) ? "fin" : (i===state.current ? "cur" : "");
     return `<button class="unit-row ${cls}" data-i="${i}"><span class="n">${state.done.includes(i)?"✓":i+1}</span><span><b>${u.title}</b><br><span class="note">${u.src}</span></span></button>`;
@@ -2268,16 +2363,21 @@ function bindTimer(){
 function closeSheet(){ document.getElementById("c_sheet").classList.remove("open"); }
 
 document.querySelectorAll("#chs .tab").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; render(); });
+document.querySelectorAll("#c_modes button").forEach(b=>b.onclick=()=>{ mode=b.dataset.m; try{ localStorage.setItem("chs.mode",mode); }catch(e){} tab="short"; render(); });
 document.getElementById("c_doneBtn").onclick=()=>{
+  if(mode==="mm"){ if(!MM) return; const i=mmView, N2=MM.units.length;
+    if(!state.mm.done.includes(i)) state.mm.done.push(i);
+    let nx=i+1; if(nx>=N2){ const f=[...Array(N2).keys()].find(x=>!state.mm.done.includes(x)); nx=(f===undefined)?i:f; }
+    mmGo(nx); return; }
   const done = Array.from(state.done||[]);
   if(!done.includes(state.current)) done.push(state.current);
   state = {current: Math.min(state.current+1, N), done};
   tab="short"; render();
   try{ save(); }catch(e){}
 };
-document.getElementById("c_prevBtn").onclick=()=>{ if(state.current>0){ state.current--; tab="short"; save(); render(); } };
-document.getElementById("c_sPrev").onclick=()=>{ if(state.current>0){ state.current--; tab="short"; save(); render(); } };
-document.getElementById("c_sNext").onclick=()=>{ if(state.current<N-1){ state.current++; tab="short"; save(); render(); } };
+document.getElementById("c_prevBtn").onclick=()=>{ if(mode==="mm"){ if(mmView>0) mmGo(mmView-1); return; } if(state.current>0){ state.current--; tab="short"; save(); render(); } };
+document.getElementById("c_sPrev").onclick=()=>{ if(mode==="mm"){ if(mmView>0) mmGo(mmView-1); return; } if(state.current>0){ state.current--; tab="short"; save(); render(); } };
+document.getElementById("c_sNext").onclick=()=>{ if(mode==="mm"){ if(MM&&mmView<MM.units.length-1) mmGo(mmView+1); return; } if(state.current<N-1){ state.current++; tab="short"; save(); render(); } };
 document.getElementById("c_menuBtn").onclick=()=>document.getElementById("c_sheet").classList.add("open");
 document.getElementById("c_sheet").onclick=e=>{ if(e.target.id==="c_sheet") closeSheet(); };
 
@@ -2285,8 +2385,8 @@ load(); render();
 
 if(window.ZS&&ZS.on){
   ZS.puller("chs",
-    ()=> (state.updated || state.current>0 || state.done.length) ? {current:state.current,done:Array.from(state.done),updated:state.updated||"0"} : null,
-    d=>{ state={current:d.current,done:Array.isArray(d.done)?d.done.map(Number):[],updated:d.updated}; saveLocal(); render(); },
+    ()=> (state.updated || state.current>0 || state.done.length) ? {current:state.current,done:Array.from(state.done),updated:state.updated||"0",mm:mmPayload()} : null,
+    d=>{ const mm=d.mm?fixMM(d.mm):state.mm; state={current:d.current,done:Array.isArray(d.done)?d.done.map(Number):[],updated:d.updated,mm}; if(MM&&mm.id===MM.id) mmView=Math.min(mm.cur,MM.units.length-1); saveLocal(); render(); },
     d=> typeof d.current==="number");
   setSync("ההתקדמות מסונכרנת בין המכשירים ✓");
 }
@@ -2303,7 +2403,8 @@ if(window.ZS&&ZS.on){
     let d = null;
     if(snap){ d = (typeof snap.data==="function") ? snap.data() : (snap.data && typeof snap.data==="object" ? snap.data : snap); }
     if(d && typeof d.current==="number"){
-      state = {current:d.current, done:Array.isArray(d.done)?Array.from(d.done):[]};
+      state = {current:d.current, done:Array.isArray(d.done)?Array.from(d.done):[], mm:d.mm?fixMM(d.mm):state.mm};
+      if(MM&&state.mm.id===MM.id) mmView=Math.min(state.mm.cur,MM.units.length-1);
       saveLocal(); render();
     }
     setSync("ההתקדמות מסונכרנת בין המכשירים ✓");
@@ -2793,12 +2894,12 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
 // offline mode (standalone site only): save the app and all learning texts on the device
 (function(){
   if(!/github\.io$/.test(location.hostname) || !("serviceWorker" in navigator) || !window.caches) return;
-  const N=95;
+  const N=96;
   const el=document.getElementById("offState");
   navigator.serviceWorker.register("sw.js").catch(()=>{});
   async function check(){
     try{ const keys=await caches.keys(); let have=0;
-      for(const k of keys){ const c=await caches.open(k); const reqs=await c.keys(); have=Math.max(have, reqs.filter(r=>/(gemara-zevachim|tanya|chumash-|rmb-)/.test(r.url)).length); }
+      for(const k of keys){ const c=await caches.open(k); const reqs=await c.keys(); have=Math.max(have, reqs.filter(r=>/(gemara-zevachim|tanya|chumash-|rmb-|maamar)/.test(r.url)).length); }
       el.hidden=false;
       if(have>=N){ el.textContent="✓ שמור בטלפון – עובד גם בלי אינטרנט"; el.classList.add("ok"); return; }
       el.classList.remove("ok");
@@ -2822,7 +2923,7 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
   document.getElementById("fsDown").onclick=()=>{ if(i>0){ i--; apply(); } };
   // show the control only on the learning tabs
   const ctl=document.getElementById("fsCtl");
-  const upd=()=>{ const h=!["gm","rmb","ct"].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden; }); if(ctl.hidden!==h) ctl.hidden=h; };
+  const upd=()=>{ const h=!["gm","rmb","ct","chs"].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden; }); if(ctl.hidden!==h) ctl.hidden=h; };
   const mo=new MutationObserver(()=>upd()); ["zm","chs","gm","rmb","ct"].forEach(id=>{ const e=document.getElementById(id); if(e) mo.observe(e,{attributes:true,attributeFilter:["hidden"]}); });
   upd();
 })();
