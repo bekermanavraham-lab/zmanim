@@ -154,13 +154,14 @@ details summary{cursor:pointer;font-weight:600;color:var(--sky)}
 .apptabs{display:flex;gap:6px;max-width:520px;margin:0 auto 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
 .apptabs{position:sticky;top:max(6px,env(safe-area-inset-top,0px));z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .apptabs button{white-space:nowrap;padding:8px 4px;font-size:.95rem}
+.apptabs{gap:2px}.apptabs button{padding-left:2px!important;padding-right:2px!important;font-size:clamp(.78rem,3.6vw,.95rem)!important}
 .apptabs button{flex:1;border:0;background:none;border-radius:10px;padding:9px 8px;font-weight:700;color:var(--muted)}
 .apptabs button[aria-selected="true"]{background:var(--sky);color:var(--bg)}
 .copylink{display:block;margin:-8px auto 12px;border:0;background:none;color:var(--muted);font-size:.8rem;padding:4px 10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copylink.ok{color:var(--sky);text-decoration:none}
 .offline{text-align:center;font-size:.78rem;color:var(--muted);margin:-8px auto 10px}
 .offline.ok{color:var(--ok,#2e7d32)}
-#chs[hidden],#zm[hidden],#gm[hidden]{display:none}
+#chs[hidden],#zm[hidden],#gm[hidden],#mm[hidden]{display:none}
 /* gemara */
 #gm{max-width:640px;margin:0 auto}
 #ct{max-width:640px;margin:0 auto}
@@ -246,7 +247,7 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .c_stick{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 .c_stick .navb{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;font:inherit;font-size:.9rem;white-space:nowrap;color:var(--ink)}
 .c_stick .navb:disabled{opacity:.4}
-.c_stick #c_sMid{font-size:.85rem;color:var(--muted);font-weight:700;text-align:center}
+.c_stick #c_sMid,.c_stick #m_sMid{font-size:.85rem;color:var(--muted);font-weight:700;text-align:center}
 .gmnav{position:sticky;top:64px;z-index:55;background:var(--bg);padding:6px 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
 .gmseg{scroll-margin-top:150px}
 .rbtop{position:sticky;top:64px;z-index:55;background:var(--bg);padding:6px 0;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
@@ -329,23 +330,6 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #chs .done{flex:1;background:var(--ok);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 #chs .prev{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer}
 #chs .prev:disabled{opacity:.4}
-#chs .modes{display:flex;gap:6px;margin:10px 0 0}
-#chs .modes button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:14px;cursor:pointer}
-#chs .modes button.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink);font-weight:700}
-#chs .mmtxt{font-family:var(--display);font-size:calc(1.15rem*var(--fs,1));line-height:1.95;text-align:justify}
-#chs .mmtxt p{margin:0 0 12px}
-#chs .mmtxt .sec{font-weight:700;color:var(--sky)}
-#chs .mmtxt .w1{font-weight:700}
-#chs sup.fn{color:var(--gold);font-family:var(--body);font-size:.62em;font-weight:700;cursor:pointer;padding:0 2px}
-#chs sup.fn.on{background:var(--gold-soft);border-radius:4px}
-#chs .fnbox{display:block;font-family:var(--body);font-size:calc(.9rem*var(--fs,1));line-height:1.6;background:var(--gold-soft);border-right:3px solid var(--gold);border-radius:8px;padding:6px 10px;margin:4px 0 8px;text-align:right;font-weight:400;color:var(--ink)}
-#chs .tel{font-family:var(--display);font-size:calc(1rem*var(--fs,1));line-height:1.7;text-align:center}
-#chs .tel p{margin:0}
-#chs details.fns summary{cursor:pointer;color:var(--gold);font-weight:700}
-#chs details.fns ol{list-style:none;padding:0;font-size:calc(.88rem*var(--fs,1));line-height:1.55}
-#chs details.fns li{margin:5px 0}
-#chs details.fns li b{color:var(--gold);margin-left:4px}
-#chs .sheet.open{z-index:80}
 #chs .sheet{position:fixed;inset:0;background:rgb(5 10 20 / .5);display:none;z-index:20}
 #chs .sheet.open{display:block}
 #chs .sheet .panel{position:absolute;bottom:0;left:0;right:0;max-height:80%;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:18px}
@@ -356,9 +340,56 @@ button.rbrel{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #chs .end{text-align:center;padding:40px 10px}
 #chs .end h1{font-size:30px}
 #chs .sync{font-size:12px;color:var(--muted);margin-top:6px}
+#mm{font-size:17px;line-height:1.65;padding-bottom:120px}
+#mm .wrap{max-width:none;margin:0;padding:0;display:block}
+#mm header{padding:18px 0 8px}
+#mm .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#mm .brand{font-family:var(--display);font-size:15px;color:var(--muted)}
+#mm .menu-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+#mm h1{font-family:var(--display);font-weight:700;font-size:28px;margin:10px 0 2px;color:var(--sky);line-height:1.25}
+#mm .src{color:var(--muted);font-size:15px}
+#mm .bar{height:6px;background:var(--line);border-radius:6px;margin:14px 0 4px;overflow:hidden}
+#mm .bar>i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .3s}
+#mm .count{font-size:13px;color:var(--muted)}
+#mm .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+#mm .card h2{font-size:16px;margin:0 0 8px;color:var(--gold);font-weight:700;display:flex;justify-content:space-between;gap:8px}
+#mm .card h2 small{color:var(--muted);font-weight:400}
+#mm .note{font-size:15px;color:var(--muted);margin:6px 0 0}
+#mm ul{margin:4px 0;padding-right:20px}
+#mm li{margin:4px 0}
+#mm ol{margin:4px 0;padding-right:22px}
+#mm ol li{margin:8px 0}
+#mm .foot{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(transparent,var(--bg) 30%);padding:24px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:6}
+#mm .foot .wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:row}
+#mm .foot .wrap{display:flex;gap:8px;padding:0}
+#mm .done{flex:1;background:var(--ok);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+#mm .prev{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer}
+#mm .prev:disabled{opacity:.4}
+#mm .sheet{position:fixed;inset:0;background:rgb(5 10 20 / .5);display:none;z-index:20}
+#mm .sheet.open{display:block}
+#mm .sheet .panel{position:absolute;bottom:0;left:0;right:0;max-height:80%;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:18px}
+#mm .unit-row{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;font:inherit;color:var(--ink);cursor:pointer}
+#mm .unit-row .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--line);flex:none}
+#mm .unit-row.fin .n{background:var(--ok);color:#fff}
+#mm .unit-row.cur .n{background:var(--gold);color:#fff}
+#mm .sync{font-size:12px;color:var(--muted);margin-top:6px}
+#mm .mmtxt{font-family:var(--display);font-size:calc(1.15rem*var(--fs,1));line-height:1.95;text-align:justify}
+#mm .mmtxt p{margin:0 0 12px}
+#mm .mmtxt .sec{font-weight:700;color:var(--sky)}
+#mm sup.fn{color:var(--gold);font-family:var(--body);font-size:.62em;font-weight:700;cursor:pointer;padding:0 2px}
+#mm sup.fn.on{background:var(--gold-soft);border-radius:4px}
+#mm .fnbox{display:block;font-family:var(--body);font-size:calc(.9rem*var(--fs,1));line-height:1.6;background:var(--gold-soft);border-right:3px solid var(--gold);border-radius:8px;padding:6px 10px;margin:4px 0 8px;text-align:right;font-weight:400;color:var(--ink)}
+#mm .tel{font-family:var(--display);font-size:calc(1rem*var(--fs,1));line-height:1.7;text-align:center}
+#mm .tel p{margin:0}
+#mm details.fns summary{cursor:pointer;color:var(--gold);font-weight:700}
+#mm details.fns ol{list-style:none;padding:0;font-size:calc(.88rem*var(--fs,1));line-height:1.55}
+#mm details.fns li{margin:5px 0}
+#mm details.fns li b{color:var(--gold);margin-left:4px}
+#mm .sheet.open{z-index:80}
+#mm .grp{margin:14px 0 2px;font-weight:700;color:var(--gold);font-size:14px}
 </style>
 
-<nav class="apptabs" dir="rtl" role="tablist"><button type="button" role="tab" id="tabZm" aria-selected="true">זמנים</button><button type="button" role="tab" id="tabChs" aria-selected="false">חסידות</button><button type="button" role="tab" id="tabGm" aria-selected="false">גמרא</button><button type="button" role="tab" id="tabRmb" aria-selected="false">רמב״ם</button><button type="button" role="tab" id="tabCt" aria-selected="false">חת״ת</button></nav>
+<nav class="apptabs" dir="rtl" role="tablist"><button type="button" role="tab" id="tabZm" aria-selected="true">זמנים</button><button type="button" role="tab" id="tabChs" aria-selected="false">חסידות</button><button type="button" role="tab" id="tabGm" aria-selected="false">גמרא</button><button type="button" role="tab" id="tabRmb" aria-selected="false">רמב״ם</button><button type="button" role="tab" id="tabCt" aria-selected="false">חת״ת</button><button type="button" role="tab" id="tabMm" aria-selected="false">מאמר</button></nav>
 <button type="button" class="copylink" id="copyLink" dir="rtl">🔗 העתקת קישור לפתיחה במחשב</button>
 <div class="offline" id="offState" dir="rtl" hidden></div>
 <div class="wrap" dir="rtl" id="zm">
@@ -436,15 +467,21 @@ window.ZS=(function(){
   async function get(field){
     if(!on) return null;
     try{ const r=await fetch(FS+k+"?_="+Date.now(),{cache:"no-store"}); if(r.status===404) return null; if(!r.ok) return undefined;
-      const j=await r.json(); const f=j.fields&&j.fields[field]; return f?dec(f):null; }catch(e){ return undefined; }
+      const j=await r.json(); let f={mapValue:{fields:j.fields||{}}};
+      for(const p of field.split(".")){ f=f&&f.mapValue&&f.mapValue.fields&&f.mapValue.fields[p]; }
+      return f?dec(f):null; }catch(e){ return undefined; }
   }
   const timers={};
-  function put(field,obj){
+  // put(field,obj[,merge]): field may be nested ("chs.mm"); merge=true writes only obj's own keys (keeps the rest of the map)
+  function put(field,obj,merge){
     if(!on) return; clearTimeout(timers[field]);
     timers[field]=setTimeout(()=>{
-      const body={fields:{updated:{stringValue:obj.updated||new Date().toISOString()}}}; body.fields[field]=enc(obj);
-      fetch(FS+k+"?updateMask.fieldPaths="+field+"&updateMask.fieldPaths=updated",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{});
-    },600);
+      const body={fields:{updated:{stringValue:obj.updated||new Date().toISOString()}}};
+      const parts=field.split("."); let tgt=body.fields;
+      parts.forEach((p,i)=>{ if(i===parts.length-1) tgt[p]=enc(obj); else { tgt[p]={mapValue:{fields:{}}}; tgt=tgt[p].mapValue.fields; } });
+      const paths=merge?Object.keys(obj).map(x=>field+"."+x):[field];
+      fetch(FS+k+"?"+paths.concat("updated").map(p=>"updateMask.fieldPaths="+p).join("&"),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{});
+    },300);
   }
   // pull(field, getLocal, applyRemote): newest "updated" wins; never overwrite the cloud after a failed read
   function puller(field,getLocal,applyRemote,isValid){
@@ -477,7 +514,6 @@ window.ZS=(function(){
       <div class="brand">לימוד חסידות יומי · עבודת ה' בהתבוננות</div>
       <button class="menu-btn" id="c_menuBtn">☰ כל היחידות</button>
     </div>
-    <div class="modes" id="c_modes"><button type="button" data-m="mm">📜 באתי לגני</button><button type="button" data-m="hit">🕯 התבוננות יומית</button></div>
     <div id="c_head"></div>
   </header>
   <div class="stickbar c_stick" id="c_stick"><button type="button" class="navb" id="c_sPrev">→ הקודמת</button><span id="c_sMid"></span><button type="button" class="navb" id="c_sNext">הבאה ←</button></div>
@@ -495,6 +531,28 @@ window.ZS=(function(){
 <div class="sheet" id="c_sheet"><div class="panel">
   <h2 style="margin:0 0 8px;font-family:'Frank Ruhl Libre',serif;color:var(--navy)">כל היחידות</h2>
   <div id="c_list"></div>
+</div></div>
+</section>
+<section id="mm" dir="rtl" hidden>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div class="brand" id="m_brand">לימוד מאמר</div>
+      <button class="menu-btn" id="m_menuBtn">☰ כל הסעיפים</button>
+    </div>
+    <div id="m_head"></div>
+  </header>
+  <div class="stickbar c_stick" id="m_stick"><button type="button" class="navb" id="m_sPrev">→ הקודם</button><span id="m_sMid"></span><button type="button" class="navb" id="m_sNext">הבא ←</button></div>
+  <main id="m_main"><p class="note">טוען את המאמר…</p></main>
+  <div class="sync" id="m_sync"></div>
+</div>
+<div class="foot"><div class="wrap">
+  <button class="prev" id="m_prevBtn">→ הקודם</button>
+  <button class="done" id="m_doneBtn">✔ סיימתי</button>
+</div></div>
+<div class="sheet" id="m_sheet"><div class="panel">
+  <h2 style="margin:0 0 8px;font-family:'Frank Ruhl Libre',serif;color:var(--navy)">כל הסעיפים</h2>
+  <div id="m_list"></div>
 </div></div>
 </section>
 
@@ -2190,22 +2248,15 @@ let tab = "short";
 let ref = null, writing = false, pending = false;
 
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem("chassidus_progress")||"null"); if(s && typeof s.current==="number") state = {current:s.current, done:Array.isArray(s.done)?Array.from(s.done):[], updated:s.updated||"", mm:fixMM(s.mm)}; }catch(e){}
-  if(!state.mm) state.mm=fixMM(null);
+  try{ const s = JSON.parse(localStorage.getItem("chassidus_progress")||"null"); if(s && typeof s.current==="number") state = {current:s.current, done:Array.isArray(s.done)?Array.from(s.done):[], updated:s.updated||""}; }catch(e){}
 }
-// --- temporary maamar learning (now: באתי לגני ה'תשפ"ז, for Yud Shvat). To switch maamar: replace maamar.json (new "id" restarts the progress).
-const MM_FILE="maamar.json";
-let MM=null, mmLoading=null, mode="mm", mmView=0;
-try{ const m=localStorage.getItem("chs.mode"); if(m==="hit"||m==="mm") mode=m; }catch(e){}
-function fixMM(m){ return (m && typeof m.cur==="number") ? {id:m.id||"", cur:m.cur, done:Array.isArray(m.done)?m.done.map(Number):[]} : {id:"", cur:0, done:[]}; }
-function mmPayload(){ return {id:state.mm.id, cur:state.mm.cur, done:Array.from(state.mm.done)}; }
 function saveLocal(){ try{ localStorage.setItem("chassidus_progress", JSON.stringify(state)); }catch(e){} }
 async function saveRemote(){
   if(!ref) return;
   if(writing){ pending = true; return; }
   writing = true;
   try{
-    const w = ref.set({current:state.current, done:Array.from(state.done), updated:new Date().toISOString(), mm:mmPayload()});
+    const w = ref.set({current:state.current, done:Array.from(state.done), updated:new Date().toISOString()});
     await Promise.race([w, new Promise(r=>setTimeout(r,8000))]);
     setSync("ההתקדמות נשמרה ✓");
   }
@@ -2213,17 +2264,11 @@ async function saveRemote(){
   finally{ writing = false; }
   if(pending){ pending = false; saveRemote(); }
 }
-function save(){ state.updated=new Date().toISOString(); saveLocal(); saveRemote(); if(window.ZS&&ZS.on) ZS.put("chs",{current:state.current,done:Array.from(state.done),updated:state.updated,mm:mmPayload()}); }
+function save(){ state.updated=new Date().toISOString(); saveLocal(); saveRemote(); if(window.ZS&&ZS.on) ZS.put("chs",{current:state.current,done:Array.from(state.done),updated:state.updated},true); }
 function setSync(t){ document.getElementById("c_sync").textContent = t; }
 
 function esc(s){ return s; }
 function render(){
-  document.querySelectorAll("#c_modes button").forEach(b=>b.classList.toggle("on", b.dataset.m===mode));
-  document.querySelector("#chs .brand").textContent = mode==="mm" ? "לימוד מאמר · לקראת יו״ד שבט" : "לימוד חסידות יומי · עבודת ה' בהתבוננות";
-  document.querySelector("#c_sheet h2").textContent = mode==="mm" ? "כל הסעיפים" : "כל היחידות";
-  document.getElementById("c_menuBtn").textContent = mode==="mm" ? "☰ כל הסעיפים" : "☰ כל היחידות";
-  if(mode==="mm") return renderMM();
-  document.getElementById("c_doneBtn").textContent="✔ סיימתי";
   const head = document.getElementById("c_head");
   const main = document.getElementById("c_main");
   const tabs = document.getElementById("c_tabs");
@@ -2278,71 +2323,7 @@ function render(){
   renderList();
   if(!document.getElementById("chs").hidden) window.scrollTo({top:0});
 }
-function mmLoad(){
-  if(!mmLoading) mmLoading=fetch(MM_FILE).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
-    if(!d){ mmLoading=null; return null; }
-    MM=d;
-    if(state.mm.id!==d.id){ const fresh=!state.mm.id; state.mm={id:d.id,cur:0,done:[]}; if(fresh) saveLocal(); else save(); }
-    mmView=Math.min(state.mm.cur, d.units.length-1);
-    return d; });
-  return mmLoading;
-}
-function mmFns(s){ return s.replace(/⟦([^⟧]+)⟧/g,(m,k)=>`<sup class="fn" data-k="${k}">${k==="●"?"●":k}</sup>`); }
-function renderMM(){
-  const head=document.getElementById("c_head"), main=document.getElementById("c_main");
-  document.getElementById("c_tabs").style.display="none";
-  const doneBtn=document.getElementById("c_doneBtn");
-  if(!MM){ head.innerHTML=""; main.innerHTML=`<p class="note">טוען את המאמר…</p>`; doneBtn.style.display="none";
-    mmLoad().then(d=>{ if(d) render(); else main.innerHTML=`<p class="note">לא הצלחתי לטעון את המאמר. בדוק חיבור לאינטרנט ונסה שוב.</p>`; });
-    return; }
-  const U=MM.units, N2=U.length, mm=state.mm;
-  const allDone = mm.done.length>=N2;
-  const i=Math.max(0,Math.min(mmView,N2-1)), u=U[i];
-  const pct=Math.round(mm.done.length/N2*100);
-  head.innerHTML=`<h1>${u.t}</h1><div class="src">${MM.title} · ${u.s}</div>
-    <div class="bar"><i style="width:${pct}%"></i></div><div class="count">${allDone?"סיימת את כל המאמר! 🎉 · ":""}הושלמו ${mm.done.length} מתוך ${N2} סעיפים</div>`;
-  let h="";
-  if(u.tel&&u.tel.length) h+=`<div class="card tel"><h2>מברק כ״ק אדמו״ר</h2>${u.tel.map(p=>`<p>${p.replace("/ / מקום החתימה","[מקום החתימה]")}</p>`).join("")}</div>`;
-  h+=`<div class="card"><div class="mmtxt">`;
-  if(u.h&&u.h.length) h+=u.h.map(p=>`<p class="note" style="text-align:center">${mmFns(p)}</p>`).join("");
-  h+=u.p.map((p,j)=>{ let t=mmFns(p);
-    t=t.replace(/^(\[?[א-ת]{1,2}\)|\[)?\s*/,m=>m?`<span class="sec">${m}</span>`:"");
-    return `<p data-j="${j}">${t}</p>`; }).join("");
-  h+=`</div></div>`;
-  const ks=Object.keys(u.n||{});
-  if(ks.length) h+=`<div class="card"><details class="fns"><summary>הערות ומראי מקומות (${ks.length})</summary><ol>${ks.map(k=>`<li><b>${k==="●"?"●":k+")"}</b>${mmFns(u.n[k])}</li>`).join("")}</ol></details><p class="note">אפשר גם ללחוץ על מספר ההערה בתוך הטקסט.</p></div>`;
-  main.innerHTML=h;
-  doneBtn.style.display="";
-  doneBtn.textContent = mm.done.includes(i) ? "✔ נלמד · לסעיף הבא" : "✔ סיימתי";
-  document.getElementById("c_prevBtn").disabled = i===0;
-  { const sp=document.getElementById("c_sPrev"), sn=document.getElementById("c_sNext"), sm=document.getElementById("c_sMid");
-    sp.disabled=i===0; sn.disabled=i>=N2-1;
-    sm.textContent=`סעיף ${i+1} מתוך ${N2}`+(mm.done.includes(i)?" ✓":""); }
-  renderList();
-  if(!document.getElementById("chs").hidden) window.scrollTo({top:0});
-}
-document.getElementById("c_main").addEventListener("click",e=>{
-  const s=e.target.closest("sup.fn"); if(!s||mode!=="mm"||!MM) return;
-  const u=MM.units[mmView], k=s.dataset.k, txt=u&&u.n&&u.n[k];
-  const nx=s.nextElementSibling;
-  if(nx&&nx.classList.contains("fnbox")){ nx.remove(); s.classList.remove("on"); return; }
-  const b=document.createElement("span"); b.className="fnbox"; b.dataset.k=k;
-  b.innerHTML=`<b>${k==="●"?"●":k+")"}</b> `+(txt?txt.replace(/⟦([^⟧]+)⟧/g,"<sup>$1</sup>"):"(אין הערה)");
-  s.after(b); s.classList.add("on");
-});
-function mmGo(i){ mmView=i; state.mm.cur=i; save(); render(); }
 function renderList(){
-  if(mode==="mm"){
-    if(!MM){ document.getElementById("c_list").innerHTML=""; return; }
-    let last="";
-    document.getElementById("c_list").innerHTML = MM.units.map((u,i)=>{
-      const grp=u.t.split(" · ")[0]; const gh = grp!==last ? `<div class="note" style="margin:12px 0 4px;font-weight:700">${grp}</div>` : ""; last=grp;
-      const cls = state.mm.done.includes(i) ? "fin" : (i===mmView ? "cur" : "");
-      return gh+`<button class="unit-row ${cls}" data-i="${i}"><span class="n">${state.mm.done.includes(i)?"✓":i+1}</span><span><b>${u.t.split(" · ")[1]||u.t}</b><br><span class="note">${(u.p[0]||"").replace(/⟦[^⟧]*⟧/g,"").slice(0,60)}…</span></span></button>`;
-    }).join("");
-    document.querySelectorAll("#chs .unit-row").forEach(b=>b.onclick=()=>{ closeSheet(); mmGo(+b.dataset.i); });
-    return;
-  }
   document.getElementById("c_list").innerHTML = UNITS.map((u,i)=>{
     const cls = state.done.includes(i) ? "fin" : (i===state.current ? "cur" : "");
     return `<button class="unit-row ${cls}" data-i="${i}"><span class="n">${state.done.includes(i)?"✓":i+1}</span><span><b>${u.title}</b><br><span class="note">${u.src}</span></span></button>`;
@@ -2363,21 +2344,16 @@ function bindTimer(){
 function closeSheet(){ document.getElementById("c_sheet").classList.remove("open"); }
 
 document.querySelectorAll("#chs .tab").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; render(); });
-document.querySelectorAll("#c_modes button").forEach(b=>b.onclick=()=>{ mode=b.dataset.m; try{ localStorage.setItem("chs.mode",mode); }catch(e){} tab="short"; render(); });
 document.getElementById("c_doneBtn").onclick=()=>{
-  if(mode==="mm"){ if(!MM) return; const i=mmView, N2=MM.units.length;
-    if(!state.mm.done.includes(i)) state.mm.done.push(i);
-    let nx=i+1; if(nx>=N2){ const f=[...Array(N2).keys()].find(x=>!state.mm.done.includes(x)); nx=(f===undefined)?i:f; }
-    mmGo(nx); return; }
   const done = Array.from(state.done||[]);
   if(!done.includes(state.current)) done.push(state.current);
   state = {current: Math.min(state.current+1, N), done};
   tab="short"; render();
   try{ save(); }catch(e){}
 };
-document.getElementById("c_prevBtn").onclick=()=>{ if(mode==="mm"){ if(mmView>0) mmGo(mmView-1); return; } if(state.current>0){ state.current--; tab="short"; save(); render(); } };
-document.getElementById("c_sPrev").onclick=()=>{ if(mode==="mm"){ if(mmView>0) mmGo(mmView-1); return; } if(state.current>0){ state.current--; tab="short"; save(); render(); } };
-document.getElementById("c_sNext").onclick=()=>{ if(mode==="mm"){ if(MM&&mmView<MM.units.length-1) mmGo(mmView+1); return; } if(state.current<N-1){ state.current++; tab="short"; save(); render(); } };
+document.getElementById("c_prevBtn").onclick=()=>{ if(state.current>0){ state.current--; tab="short"; save(); render(); } };
+document.getElementById("c_sPrev").onclick=()=>{ if(state.current>0){ state.current--; tab="short"; save(); render(); } };
+document.getElementById("c_sNext").onclick=()=>{ if(state.current<N-1){ state.current++; tab="short"; save(); render(); } };
 document.getElementById("c_menuBtn").onclick=()=>document.getElementById("c_sheet").classList.add("open");
 document.getElementById("c_sheet").onclick=e=>{ if(e.target.id==="c_sheet") closeSheet(); };
 
@@ -2385,8 +2361,8 @@ load(); render();
 
 if(window.ZS&&ZS.on){
   ZS.puller("chs",
-    ()=> (state.updated || state.current>0 || state.done.length) ? {current:state.current,done:Array.from(state.done),updated:state.updated||"0",mm:mmPayload()} : null,
-    d=>{ const mm=d.mm?fixMM(d.mm):state.mm; state={current:d.current,done:Array.isArray(d.done)?d.done.map(Number):[],updated:d.updated,mm}; if(MM&&mm.id===MM.id) mmView=Math.min(mm.cur,MM.units.length-1); saveLocal(); render(); },
+    ()=> (state.updated || state.current>0 || state.done.length) ? {current:state.current,done:Array.from(state.done),updated:state.updated||"0"} : null,
+    d=>{ state={current:d.current,done:Array.isArray(d.done)?d.done.map(Number):[],updated:d.updated}; saveLocal(); render(); },
     d=> typeof d.current==="number");
   setSync("ההתקדמות מסונכרנת בין המכשירים ✓");
 }
@@ -2403,8 +2379,7 @@ if(window.ZS&&ZS.on){
     let d = null;
     if(snap){ d = (typeof snap.data==="function") ? snap.data() : (snap.data && typeof snap.data==="object" ? snap.data : snap); }
     if(d && typeof d.current==="number"){
-      state = {current:d.current, done:Array.isArray(d.done)?Array.from(d.done):[], mm:d.mm?fixMM(d.mm):state.mm};
-      if(MM&&state.mm.id===MM.id) mmView=Math.min(state.mm.cur,MM.units.length-1);
+      state = {current:d.current, done:Array.isArray(d.done)?Array.from(d.done):[]};
       saveLocal(); render();
     }
     setSync("ההתקדמות מסונכרנת בין המכשירים ✓");
@@ -2862,10 +2837,118 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
 })();
 </script>
 <script>
+// ---- לימוד מאמר: a separate tab, independent of the chassidus units. Content: maamar.json (replace it to switch maamar; a new "id" starts fresh). ----
 (function(){
-  const P={zm:document.getElementById("zm"),chs:document.getElementById("chs"),gm:document.getElementById("gm"),rmb:document.getElementById("rmb"),ct:document.getElementById("ct")};
-  const T={zm:document.getElementById("tabZm"),chs:document.getElementById("tabChs"),gm:document.getElementById("tabGm"),rmb:document.getElementById("tabRmb"),ct:document.getElementById("tabCt")};
-  const TITLE={zm:"זמני היום",chs:"לימוד חסידות יומי",gm:"גמרא – זבחים",rmb:"רמב״ם יומי",ct:"חת״ת יומי"};
+"use strict";
+const LS="maamar.pos", FILE="maamar.json", $=id=>document.getElementById(id);
+let MM=null, loading=null, view=0, opened=false, ref=null;
+let pos={id:"",cur:0,done:[],updated:""};
+function fix(m){ return (m&&typeof m.cur==="number")?{id:m.id||"",cur:m.cur,done:Array.isArray(m.done)?m.done.map(Number):[],updated:m.updated||""}:null; }
+try{ const p=fix(JSON.parse(localStorage.getItem(LS)||"null")); if(p) pos=p; }catch(e){}
+// one-time move from the first version (progress kept inside chassidus_progress.mm)
+if(!pos.id){ try{ const o=JSON.parse(localStorage.getItem("chassidus_progress")||"null"); const m=o&&fix(o.mm); if(m&&m.id){ pos=m; pos.updated=o.updated||""; } }catch(e){} }
+const payload=()=>({id:pos.id,cur:pos.cur,done:Array.from(pos.done),updated:pos.updated});
+function saveLocal(){ try{ localStorage.setItem(LS,JSON.stringify(payload())); }catch(e){} }
+function save(){
+  pos.updated=new Date().toISOString(); saveLocal();
+  if(window.ZS&&ZS.on) ZS.put("chs.mm",payload());
+  if(ref){ try{ ref.set(payload()); }catch(e){} }
+}
+function applyRemote(d){
+  const m=fix(d); if(!m) return;
+  if(MM && m.id!==MM.id) return;          // progress of another maamar – ignore
+  pos=m; saveLocal(); if(MM){ view=Math.min(pos.cur,MM.units.length-1); render(); }
+}
+function load(){
+  if(!loading) loading=fetch(FILE).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    if(!d){ loading=null; return null; }
+    MM=d;
+    if(pos.id!==d.id){ pos={id:d.id,cur:0,done:[],updated:""}; saveLocal(); }
+    view=Math.min(pos.cur,d.units.length-1);
+    return d; });
+  return loading;
+}
+const fns=s=>s.replace(/⟦([^⟧]+)⟧/g,(m,k)=>`<sup class="fn" data-k="${k}">${k}</sup>`);
+function render(){
+  const head=$("m_head"), main=$("m_main"), done=$("m_doneBtn");
+  if(!MM){ main.innerHTML=`<p class="note">טוען את המאמר…</p>`; done.style.display="none";
+    load().then(d=>{ if(d) render(); else main.innerHTML=`<p class="note">לא הצלחתי לטעון את המאמר. בדוק חיבור לאינטרנט ונסה שוב.</p>`; });
+    return; }
+  const U=MM.units, N=U.length, i=Math.max(0,Math.min(view,N-1)), u=U[i];
+  $("m_brand").textContent="לימוד מאמר · "+MM.title;
+  const pct=Math.round(pos.done.length/N*100), all=pos.done.length>=N;
+  head.innerHTML=`<h1>${u.t}</h1><div class="src">${u.s}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div><div class="count">${all?"סיימת את כל המאמר! 🎉 · ":""}הושלמו ${pos.done.length} מתוך ${N} סעיפים</div>`;
+  let h="";
+  if(u.tel&&u.tel.length) h+=`<div class="card tel"><h2>מברק כ״ק אדמו״ר</h2>${u.tel.map(p=>`<p>${p.replace("/ / מקום החתימה","[מקום החתימה]")}</p>`).join("")}</div>`;
+  h+=`<div class="card"><div class="mmtxt">`;
+  if(u.h&&u.h.length) h+=u.h.map(p=>`<p class="note" style="text-align:center">${fns(p)}</p>`).join("");
+  h+=u.p.map(p=>`<p>${fns(p).replace(/^(\[?[א-ת]{1,2}\)|\[)/,m=>`<span class="sec">${m}</span>`)}</p>`).join("");
+  h+=`</div></div>`;
+  const ks=Object.keys(u.n||{});
+  if(ks.length) h+=`<div class="card"><details class="fns"><summary>הערות ומראי מקומות (${ks.length})</summary><ol>${ks.map(k=>`<li><b>${k==="●"?"●":k+")"}</b>${fns(u.n[k])}</li>`).join("")}</ol></details><p class="note">אפשר גם ללחוץ על מספר ההערה בתוך הטקסט.</p></div>`;
+  main.innerHTML=h;
+  done.style.display="";
+  done.textContent=pos.done.includes(i)?"✔ נלמד · לסעיף הבא":"✔ סיימתי";
+  $("m_prevBtn").disabled=i===0; $("m_sPrev").disabled=i===0; $("m_sNext").disabled=i>=N-1;
+  $("m_sMid").textContent=`סעיף ${i+1} מתוך ${N}`+(pos.done.includes(i)?" ✓":"");
+  renderList();
+  if(!$("mm").hidden) window.scrollTo({top:0});
+}
+function renderList(){
+  let last="";
+  $("m_list").innerHTML=MM.units.map((u,i)=>{
+    const [grp,name]=u.t.includes(" · ")?u.t.split(" · "):[u.t,u.t];
+    const gh=grp!==last?`<div class="grp">${grp}</div>`:""; last=grp;
+    const cls=pos.done.includes(i)?"fin":(i===view?"cur":"");
+    return gh+`<button class="unit-row ${cls}" data-i="${i}"><span class="n">${pos.done.includes(i)?"✓":i+1}</span><span><b>${name}</b><br><span class="note">${(u.p[0]||"").replace(/⟦[^⟧]*⟧/g,"").slice(0,60)}…</span></span></button>`;
+  }).join("");
+  document.querySelectorAll("#m_list .unit-row").forEach(b=>b.onclick=()=>{ closeSheet(); go(+b.dataset.i); });
+}
+function go(i){ view=i; pos.cur=i; save(); render(); }
+function closeSheet(){ $("m_sheet").classList.remove("open"); }
+$("m_main").addEventListener("click",e=>{
+  const s=e.target.closest("sup.fn"); if(!s||!MM) return;
+  const k=s.dataset.k, txt=(MM.units[view].n||{})[k], nx=s.nextElementSibling;
+  if(nx&&nx.classList.contains("fnbox")){ nx.remove(); s.classList.remove("on"); return; }
+  const b=document.createElement("span"); b.className="fnbox";
+  b.innerHTML=`<b>${k==="●"?"●":k+")"}</b> `+(txt?txt.replace(/⟦([^⟧]+)⟧/g,"<sup>$1</sup>"):"(אין הערה)");
+  s.after(b); s.classList.add("on");
+});
+$("m_doneBtn").onclick=()=>{ if(!MM) return; const i=view, N=MM.units.length;
+  if(!pos.done.includes(i)) pos.done.push(i);
+  let nx=i+1; if(nx>=N){ const f=[...Array(N).keys()].find(x=>!pos.done.includes(x)); nx=(f===undefined)?i:f; }
+  go(nx); };
+$("m_prevBtn").onclick=$("m_sPrev").onclick=()=>{ if(view>0) go(view-1); };
+$("m_sNext").onclick=()=>{ if(MM&&view<MM.units.length-1) go(view+1); };
+$("m_menuBtn").onclick=()=>$("m_sheet").classList.add("open");
+$("m_sheet").onclick=e=>{ if(e.target.id==="m_sheet") closeSheet(); };
+window.mmOpen=()=>{ if(!opened){ opened=true; } render(); };
+// sync (site): stored in the cloud as chs.mm
+if(window.ZS&&ZS.on){
+  ZS.puller("chs.mm", ()=>pos.updated?payload():null, applyRemote, d=>typeof d.cur==="number");
+  $("m_sync").textContent="ההתקדמות מסונכרנת בין המכשירים ✓";
+}
+// sync (Claude app version)
+(async()=>{ try{
+  if(!window.claude||typeof window.claude.use!=="function") return;
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]); if(!db||!user) return;
+  const id=await user.id(); if(!id) return;
+  ref=db.collection("data/users/"+id).doc("maamar");
+  const snap=await ref.get(); let d=null;
+  if(snap){ d=(typeof snap.data==="function")?snap.data():(snap.data&&typeof snap.data==="object"?snap.data:snap); }
+  if(d&&typeof d.cur==="number"&&(d.updated||"")>(pos.updated||"")) applyRemote(d);
+  else if(pos.updated) ref.set(payload());
+  $("m_sync").textContent="ההתקדמות מסונכרנת בין המכשירים ✓";
+}catch(e){} })();
+})();
+
+</script>
+<script>
+(function(){
+  const P={zm:document.getElementById("zm"),chs:document.getElementById("chs"),gm:document.getElementById("gm"),rmb:document.getElementById("rmb"),ct:document.getElementById("ct"),mm:document.getElementById("mm")};
+  const T={zm:document.getElementById("tabZm"),chs:document.getElementById("tabChs"),gm:document.getElementById("tabGm"),rmb:document.getElementById("tabRmb"),ct:document.getElementById("tabCt"),mm:document.getElementById("tabMm")};
+  const TITLE={zm:"זמני היום",chs:"לימוד חסידות יומי",gm:"גמרא – זבחים",rmb:"רמב״ם יומי",ct:"חת״ת יומי",mm:"לימוד מאמר"};
   function show(which,save){
     if(!P[which]) which="zm";
     Object.keys(P).forEach(k=>{ P[k].hidden=(k!==which); T[k].setAttribute("aria-selected",String(k===which)); });
@@ -2876,8 +2959,9 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
     if(which==="gm"&&window.gmOpen) window.gmOpen();
     if(which==="rmb"&&window.rmbOpen) window.rmbOpen();
     if(which==="ct"&&window.ctOpen) window.ctOpen();
+    if(which==="mm"&&window.mmOpen) window.mmOpen();
   }
-  let cur="zm"; const HASH={zm:"#zmanim",chs:"#limud",gm:"#gemara",rmb:"#rambam",ct:"#chitas"};
+  let cur="zm"; const HASH={zm:"#zmanim",chs:"#limud",gm:"#gemara",rmb:"#rambam",ct:"#chitas",mm:"#maamar"};
   const SITE="https://bekermanavraham-lab.github.io/zmanim/";
   const cb=document.getElementById("copyLink");
   function copied(url){ cb.classList.add("ok"); cb.textContent="✓ הועתק: "+url; setTimeout(()=>{ cb.classList.remove("ok"); cb.textContent="🔗 העתקת קישור לפתיחה במחשב"; },4000); }
@@ -2885,7 +2969,7 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
   if(cb) cb.onclick=()=>{ const url=SITE+(HASH[cur]||"#zmanim")+(window.zmSyncKey?"&k="+window.zmSyncKey:""); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(()=>copied(url),()=>fallback(url)); } else fallback(url); };
   Object.keys(T).forEach(k=>{ T[k].onclick=()=>show(k,true); });
   let start="zm"; try{ start=localStorage.getItem("app.tab")||"zm"; }catch(e){}
-  if(location.hash==="#limud") start="chs"; if(location.hash==="#zmanim") start="zm"; if(location.hash==="#gemara") start="gm"; if(location.hash==="#rambam") start="rmb"; if(location.hash==="#chitas") start="ct";
+  if(location.hash==="#limud") start="chs"; if(location.hash==="#zmanim") start="zm"; if(location.hash==="#gemara") start="gm"; if(location.hash==="#rambam") start="rmb"; if(location.hash==="#chitas") start="ct"; if(location.hash==="#maamar") start="mm";
   show(start,false);
 })();
 </script>
@@ -2923,8 +3007,8 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
   document.getElementById("fsDown").onclick=()=>{ if(i>0){ i--; apply(); } };
   // show the control only on the learning tabs
   const ctl=document.getElementById("fsCtl");
-  const upd=()=>{ const h=!["gm","rmb","ct","chs"].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden; }); if(ctl.hidden!==h) ctl.hidden=h; };
-  const mo=new MutationObserver(()=>upd()); ["zm","chs","gm","rmb","ct"].forEach(id=>{ const e=document.getElementById(id); if(e) mo.observe(e,{attributes:true,attributeFilter:["hidden"]}); });
+  const upd=()=>{ const h=!["gm","rmb","ct","mm"].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden; }); if(ctl.hidden!==h) ctl.hidden=h; };
+  const mo=new MutationObserver(()=>upd()); ["zm","chs","gm","rmb","ct","mm"].forEach(id=>{ const e=document.getElementById(id); if(e) mo.observe(e,{attributes:true,attributeFilter:["hidden"]}); });
   upd();
 })();
 </script>
