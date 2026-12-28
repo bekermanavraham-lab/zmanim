@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="זמני היום">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<script>window.ZM_NO_TEXTS=true;</script>
+<script>window.ZM_NO_TEXTS=false;</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
@@ -2894,12 +2894,12 @@ window.ctOpen=function(){ if(ymd(day)!==ymd(today())) day=today(); render(true);
 // offline mode (standalone site only): save the app and all learning texts on the device
 (function(){
   if(!/github\.io$/.test(location.hostname) || !("serviceWorker" in navigator) || !window.caches) return;
-  const N=96;
+  const N=98;
   const el=document.getElementById("offState");
   navigator.serviceWorker.register("sw.js").catch(()=>{});
   async function check(){
     try{ const keys=await caches.keys(); let have=0;
-      for(const k of keys){ const c=await caches.open(k); const reqs=await c.keys(); have=Math.max(have, reqs.filter(r=>/(gemara-zevachim|tanya|chumash-|rmb-|maamar)/.test(r.url)).length); }
+      for(const k of keys){ const c=await caches.open(k); const reqs=await c.keys(); have=Math.max(have, reqs.filter(r=>/(gemara-zevachim|tanya|chumash-|rmb-|maamar|hayomyom|luach-cc)/.test(r.url)).length); }
       el.hidden=false;
       if(have>=N){ el.textContent="✓ שמור בטלפון – עובד גם בלי אינטרנט"; el.classList.add("ok"); return; }
       el.classList.remove("ok");
